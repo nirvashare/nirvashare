@@ -11,15 +11,14 @@ terminate()
 
 
 
+
 echo ""
-echo "NirvaShare Software Installation."
+echo "NirvaShare Installation Utility."
+echo ""
+echo "This script will install NirvaShare API service and dependencies."
+echo "Make sure you have root or sudo access before proceeding."
 echo ""
 
-
-
-
-echo "This utility will install NirvaShare API service."
-echo ""
 while true; do
     read -p "Do you want to continue? (y/n)? " yn
     case $yn in
@@ -48,20 +47,13 @@ fi
 
 
 
-# docker-compose
-
-
-sudo curl -L "https://github.com/docker/compose/releases/download/v2.23.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-
-sudo chmod +x /usr/local/bin/docker-compose
-
 # NirvaShare installation
 
 
 sudo curl -L "https://raw.githubusercontent.com/nirvashare/nirvashare/main/docker/common/install-api.yml" -o /var/nirvashare/install-api.yml
 
 export COMPOSE_IGNORE_ORPHANS=true
-docker-compose -f /var/nirvashare/install-api.yml up -d
+docker compose -f /var/nirvashare/install-api.yml up -d
 
 echo ""
 echo "Installation Completed."

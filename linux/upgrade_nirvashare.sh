@@ -2,7 +2,7 @@
 
 
 DOCKER_FILE="/var/nirvashare/install-app.yml"
-DOCKER_FILE_FTPS="/var/nirvashare/install-ftps.yml"
+DOCKER_FILE_API="/var/nirvashare/install-api.yml"
 DB_PASS_FILE=/var/nirvashare/dbpass
 
 terminate()
@@ -112,9 +112,9 @@ update_nirvashare()
     $COMPOSE -f $DOCKER_FILE pull
     $COMPOSE -f $DOCKER_FILE up -d
     
-    if [ -e "$DOCKER_FILE_FTPS" ]; then
-        $COMPOSE -f $DOCKER_FILE_FTPS pull
-        $COMPOSE -f $DOCKER_FILE_FTPS up -d
+    if [ -e "$DOCKER_FILE_API" ]; then
+        $COMPOSE -f $DOCKER_FILE_API pull
+        $COMPOSE -f $DOCKER_FILE_API up -d
     fi
 }
 
